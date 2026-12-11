@@ -1,20 +1,20 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import csv, os
 
-app = Flask(__name__)
-app.secret_key = "hostel_secret_key_change_this"  # change for production
+# app = Flask(__name__)
+# app.secret_key = "hostel_secret_key_change_this"  # change for production
 
-STUDENT_FILE = "students.csv"
-BOOKING_FILE = "bookings.csv"
+# STUDENT_FILE = "students.csv"
+# BOOKING_FILE = "bookings.csv"
 
-# ensure files
-def ensure_files():
-    if not os.path.exists(STUDENT_FILE):
-        with open(STUDENT_FILE, "w", newline="", encoding="utf-8") as f:
-            f.write("ID,Name,Age,Gender,Contact\n")
-    if not os.path.exists(BOOKING_FILE):
-        with open(BOOKING_FILE, "w", newline="", encoding="utf-8") as f:
-            f.write("BookingID,StudentID,RoomNo\n")
+# # ensure files
+# def ensure_files():
+#     if not os.path.exists(STUDENT_FILE):
+#         with open(STUDENT_FILE, "w", newline="", encoding="utf-8") as f:
+#             f.write("ID,Name,Age,Gender,Contact\n")
+#     if not os.path.exists(BOOKING_FILE):
+#         with open(BOOKING_FILE, "w", newline="", encoding="utf-8") as f:
+#             f.write("BookingID,StudentID,RoomNo\n")
 
 def read_students():
     students = []
